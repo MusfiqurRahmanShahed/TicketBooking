@@ -1,0 +1,13 @@
+﻿namespace TicketBookingSystem.DTOs.ServiceDto
+{
+    public class GetServiceDto
+    {
+        public int Id { get; set; }
+
+        public required string ServiceName { get; set; }
+        public decimal Price { get; set; }
+        public required string ServiceDescription { get; set; }
+
+        public int PassengerId { get; set; } // FK
+    }
+}
