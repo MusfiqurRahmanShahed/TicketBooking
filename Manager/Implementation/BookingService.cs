@@ -1,4 +1,5 @@
 ﻿using Mapster;
+using TicketBookingSystem.ApiResponse;
 using TicketBookingSystem.Domain.DataAccess.Interfaces;
 using TicketBookingSystem.DTOs.BookingDto;
 using TicketBookingSystem.Manager.Interface;
@@ -9,10 +10,20 @@ namespace TicketBookingSystem.Domain.Manager.Implementation
     public class BookingService : IBookingService
     {
         private readonly IBookingRepository _bookingRepository;
+        private readonly IInvoiceService _invoiceService;
+        private readonly IPassengerService _passengerService;
+        private readonly IServiceService _serviceService;
 
-        public BookingService(IBookingRepository bookingRepository)
+        public BookingService(
+            IBookingRepository bookingRepository,
+            IInvoiceService invoiceService, 
+            IPassengerService passengerService, 
+            IServiceService serviceService)
         {
             _bookingRepository = bookingRepository;
+            _invoiceService = invoiceService;
+            _passengerService = passengerService;
+            _serviceService = serviceService;
         }
 
         public async Task<IEnumerable<GetBookingDto>> GetAllBookingDtos()
@@ -21,13 +32,34 @@ namespace TicketBookingSystem.Domain.Manager.Implementation
             return bookingList.Adapt<IEnumerable<GetBookingDto>>();
         }
 
-        public async Task<GetBookingDto?> GetBookingByIdAsync(int id)
+        public async Task<ApiResponse<GetBookingDto?>> GetBookingByIdAsync(int id)
         {
             var booking = await _bookingRepository.GetByIdAsync(id);
-            return booking?.Adapt<GetBookingDto>();
+            if (booking == null)
+            {
+                return new ApiResponse<GetBookingDto?>
+                {
+                    StatusCode = StatusCodes.Status404NotFound,
+                    Success = false,
+                    Message = "Your Desire Booking not found!!",
+                    Data = null,
+                    Errors = new List<string> { $"No booking with ID: {id} " },
+                    Timestamp = DateTime.UtcNow
+                };
+            }
+
+            var dto = booking?.Adapt<GetBookingDto>();
+            return new ApiResponse<GetBookingDto?>
+            {
+                StatusCode = StatusCodes.Status200OK,
+                Success = true,
+                Message = "Booking retrived successfully!!",
+                Data = dto,
+                Timestamp = DateTime.UtcNow
+            };
         }
         
-        public async Task<GetBookingDto> CreateBookingAsync(CreateBookingDto createBookingDto)
+        public async Task<ApiResponse<GetBookingDto>> CreateBookingAsync(CreateBookingDto createBookingDto)
         {
             var booking = createBookingDto.Adapt<Booking>();
             booking.status = createBookingDto.Status;
@@ -38,7 +70,7 @@ namespace TicketBookingSystem.Domain.Manager.Implementation
             return booking.Adapt<GetBookingDto>();
         }
 
-        public async Task<GetBookingDto?> UpdateBookingAsync(int id, UpdateBookingDto updateBookingDto)
+        public async Task<ApiResponse<GetBookingDto?>> UpdateBookingAsync(int id, UpdateBookingDto updateBookingDto)
         {
             var existingBooking = await _bookingRepository.GetByIdAsync(id);
             if (existingBooking == null)

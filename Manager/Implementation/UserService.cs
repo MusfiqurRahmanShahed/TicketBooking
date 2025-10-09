@@ -31,7 +31,7 @@ namespace TicketBookingSystem.Domain.Manager.Implementation
         public async Task<GetDto> CreateUserAsync(CreateUserDto createUserDto)
         {
             var user = createUserDto.Adapt<User>();
-            //user.createdAt = DateTime.UtcNow;
+            user.createdAt = DateTime.UtcNow;
             await _userRepository.AddAsync(user);
             return user.Adapt<GetDto>();
         }
@@ -42,8 +42,8 @@ namespace TicketBookingSystem.Domain.Manager.Implementation
             if (existingUser == null)
                 return null;
 
-            //existingUser.UserName = updateUserDto.UserName;
-            //existingUser.UserEmail = updateUserDto.UserEmail;
+            existingUser.UserName = updateUserDto.UserName;
+            existingUser.UserEmail = updateUserDto.UserEmail;
 
             await _userRepository.UpdateAsync(existingUser);
             return existingUser.Adapt<GetDto>();

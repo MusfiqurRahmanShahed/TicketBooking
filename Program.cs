@@ -22,47 +22,6 @@ using IMapper = MapsterMapper.IMapper;
 
 var builder = WebApplication.CreateBuilder(args);
 
-// ==================== MAPSTER CONFIGURATION ====================
-var config = new TypeAdapterConfig();
-
-// User mappings
-config.NewConfig<User, GetDto>()
-    .Map(dest => dest.CreatedAt, src => src.createdAt);
-
-config.NewConfig<CreateUserDto, User>();
-config.NewConfig<UpdateUserDto, User>();
-
-// Booking mappings
-config.NewConfig<Booking, GetBookingDto>()
-    .Map(dest => dest.status, src => src.status);
-
-config.NewConfig<UpdateBookingDto, Booking>();
-
-// Passenger mappings
-config.NewConfig<Passengers, GetPassengerDto>()
-    .Map(dest => dest.passportNumber, src => src.passportNumber);
-
-config.NewConfig<UpdatePassengerDto, Passengers>();
-
-// Service mappings
-config.NewConfig<Services, GetServiceDto>();
-config.NewConfig<UpdateServiceDto, Services>();
-
-// Invoice mappings
-config.NewConfig<Invoices, GetInvoiceDto>();
-config.NewConfig<UpdateInvoiceDto, Invoices>();
-
-// InvoiceDetails mappings
-config.NewConfig<InvoiceDetails, GetInvoiceDetailsDto>();
-config.NewConfig<UpdateInvoiceDetailsDto, InvoiceDetails>();
-
-TypeAdapterConfig.GlobalSettings.Compile(config);
-
-builder.Services.AddSingleton(config);
-builder.Services.AddScoped<IMapper, ServiceMapper>();
-
-// ==================== END MAPSTER CONFIGURATION ====================
-
 // PostgreSQL connection
 builder.Services.AddDbContext<AppDbContext>(options =>
     options.UseNpgsql(builder.Configuration.GetConnectionString("DefaultConnection")));
