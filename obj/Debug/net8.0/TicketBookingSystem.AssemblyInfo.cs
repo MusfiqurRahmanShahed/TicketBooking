@@ -14,7 +14,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("TicketBookingSystem")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+65a81fb6f41be37cdb8908ebb8d5a6463f54e3db")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+9823f11f4623e6a42ebd8b02205c019fa5667173")]
 [assembly: System.Reflection.AssemblyProductAttribute("TicketBookingSystem")]
 [assembly: System.Reflection.AssemblyTitleAttribute("TicketBookingSystem")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

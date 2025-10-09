@@ -26,11 +26,7 @@ namespace TicketBookingSystem.Domain.Manager.Implementation
             var booking = await _bookingRepository.GetByIdAsync(id);
             return booking?.Adapt<GetBookingDto>();
         }
-        /// <summary>
-        /// 
-        /// </summary>
-        /// <param name="createBookingDto"></param>
-        /// <returns></returns>
+        
         public async Task<GetBookingDto> CreateBookingAsync(CreateBookingDto createBookingDto)
         {
             var booking = createBookingDto.Adapt<Booking>();

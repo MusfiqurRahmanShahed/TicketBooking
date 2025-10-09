@@ -51,5 +51,6 @@ namespace TicketBookingSystem.Manager.Implementation
             await _invoiceRepository.DeleteAsync(id);
             return true;
         }
+
     }
 }

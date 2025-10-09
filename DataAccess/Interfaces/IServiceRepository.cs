@@ -6,7 +6,6 @@ namespace TicketBookingSystem.Domain.DataAccess.Interfaces
     {
         Task<IEnumerable<Services>> GetAllAsync();
         Task<Services?> GetByIdAsync(int id);
-        Task AddAsync(Services newServices);
         Task UpdateAsync(Services updateServices);
         Task DeleteAsync(int id);
     }

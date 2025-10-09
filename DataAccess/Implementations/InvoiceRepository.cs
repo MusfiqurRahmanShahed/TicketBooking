@@ -13,14 +13,14 @@ namespace TicketBookingSystem.DataAccess.Implementations
             _context = context;
         }
 
-        public Task AddAsync(Invoices newInvoice)
+        public async Task DeleteAsync(int id)
         {
-            throw new NotImplementedException();
-        }
-
-        public Task DeleteAsync(int id)
-        {
-            throw new NotImplementedException();
+            var invoice = await _context.invoices.FindAsync(id);
+            if (invoice != null)
+            {
+                _context.invoices.Remove(invoice);
+                await _context.SaveChangesAsync();
+            }
         }
 
         public async Task<IEnumerable<Invoices>> GetAllAsync()
@@ -28,19 +28,15 @@ namespace TicketBookingSystem.DataAccess.Implementations
             return await _context.invoices.ToListAsync();
         }
 
-        public Task GetAllInvoiceDtos()
+        public async Task<Invoices?> GetByIdAsync(int id)
         {
-            throw new NotImplementedException();
+            return await _context.invoices.FindAsync(id);
         }
 
-        public Task<Invoices?> GetByIdAsync(int id)
+        public async Task UpdateAsync(Invoices updateInvoice)
         {
-            throw new NotImplementedException();
-        }
-
-        public Task UpdateAsync(Invoices updateInvoice)
-        {
-            throw new NotImplementedException();
+            _context.invoices.Update(updateInvoice);
+            await _context.SaveChangesAsync();
         }
     }
 }
