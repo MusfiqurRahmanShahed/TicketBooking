@@ -12,8 +12,8 @@ using TicketBookingSystem.DataAccess.Data;
 namespace TicketBookingSystem.Migrations
 {
     [DbContext(typeof(AppDbContext))]
-    [Migration("20251008084009_AfterRefactorMigration")]
-    partial class AfterRefactorMigration
+    [Migration("20251008100630_initials")]
+    partial class initials
     {
         /// <inheritdoc />
         protected override void BuildTargetModel(ModelBuilder modelBuilder)

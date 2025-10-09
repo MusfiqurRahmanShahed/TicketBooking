@@ -11,7 +11,7 @@ namespace TicketBookingSystem.Models
 
         public string Source { get; set; } = "";
         public string Destination { get; set; } = "";
-        public required string status { get; set; }
+        public required string status { get; set; } = "Pending";
         public decimal TotalFee {  get; set; }  
         public int UserId { get; set; }
         public int UpdatedBy { get; set; }

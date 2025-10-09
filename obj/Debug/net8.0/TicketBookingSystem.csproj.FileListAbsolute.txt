@@ -110,7 +110,6 @@ D:\TicketBookingSystem\TicketBookingSystem\bin\Debug\net8.0\ru\Microsoft.CodeAna
 D:\TicketBookingSystem\TicketBookingSystem\bin\Debug\net8.0\tr\Microsoft.CodeAnalysis.Workspaces.resources.dll
 D:\TicketBookingSystem\TicketBookingSystem\bin\Debug\net8.0\zh-Hans\Microsoft.CodeAnalysis.Workspaces.resources.dll
 D:\TicketBookingSystem\TicketBookingSystem\bin\Debug\net8.0\zh-Hant\Microsoft.CodeAnalysis.Workspaces.resources.dll
-D:\TicketBookingSystem\TicketBookingSystem\obj\Debug\net8.0\staticwebassets.upToDateCheck.txt
 D:\TicketBookingSystem\TicketBookingSystem\bin\Debug\net8.0\AutoMapper.dll
 D:\TicketBookingSystem\TicketBookingSystem\bin\Debug\net8.0\Castle.Core.dll
 D:\TicketBookingSystem\TicketBookingSystem\bin\Debug\net8.0\Mapster.dll
@@ -118,3 +117,5 @@ D:\TicketBookingSystem\TicketBookingSystem\bin\Debug\net8.0\Mapster.Core.dll
 D:\TicketBookingSystem\TicketBookingSystem\bin\Debug\net8.0\Mapster.DependencyInjection.dll
 D:\TicketBookingSystem\TicketBookingSystem\bin\Debug\net8.0\Microsoft.EntityFrameworkCore.Proxies.dll
 D:\TicketBookingSystem\TicketBookingSystem\bin\Debug\net8.0\AutoMapper.Extensions.Microsoft.DependencyInjection.dll
+D:\TicketBookingSystem\TicketBookingSystem\obj\Debug\net8.0\TicketBookingSystem.sourcelink.json
+D:\TicketBookingSystem\TicketBookingSystem\obj\Debug\net8.0\staticwebassets.upToDateCheck.txt

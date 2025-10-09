@@ -1,18 +1,13 @@
-﻿using Microsoft.AspNetCore.Mvc;
-using Microsoft.EntityFrameworkCore;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
-using TicketBookingSystem;
-using TicketBookingSystem.DTOs.BookingDto;
-using TicketBookingSystem.Models;
+﻿using TicketBookingSystem.DTOs.BookingDto;
 
 namespace TicketBookingSystem.Manager.Interface
 {
     public interface IBookingService
     {
         Task<IEnumerable<GetBookingDto>> GetAllBookingDtos();
+        Task<GetBookingDto?> GetBookingByIdAsync(int id);
+        Task<GetBookingDto> CreateBookingAsync(CreateBookingDto createBookingDto);
+        Task<GetBookingDto?> UpdateBookingAsync(int id, UpdateBookingDto updateBookingDto);
+        Task<bool> DeleteBookingAsync(int id);
     }
 }

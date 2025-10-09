@@ -1,10 +1,6 @@
-﻿using AutoMapper;
-using Microsoft.AspNetCore.Mvc;
-using Microsoft.EntityFrameworkCore;
-using TicketBookingSystem.DataAccess.Data;
+﻿using Microsoft.AspNetCore.Mvc;
 using TicketBookingSystem.DTOs.InvoiceDto;
 using TicketBookingSystem.Manager.Interface;
-using TicketBookingSystem.Models;
 
 namespace TicketBookingSystem.Controllers
 {
@@ -13,20 +9,58 @@ namespace TicketBookingSystem.Controllers
     public class InvoicesController : ControllerBase
     {
         private readonly IInvoiceService _invoiceService;
-        private readonly IMapper _mapper;
 
-        public InvoicesController(IInvoiceService invoiceService, IMapper mapper)
+        public InvoicesController(IInvoiceService invoiceService)
         {
             _invoiceService = invoiceService;
-            _mapper = mapper;
         }
 
+        // GET: api/Invoices
         [HttpGet]
         public async Task<ActionResult<IEnumerable<GetInvoiceDto>>> GetAll()
         {
-            var invoiceList = await _invoiceService.GetAllInvoiceDtos();
+            var invoices = await _invoiceService.GetAllInvoiceDtos();
+            return Ok(invoices);
+        }
 
-            return Ok(_mapper.Map<List<GetInvoiceDto>>(invoiceList));
+        // GET: api/Invoices/5
+        [HttpGet("{id}")]
+        public async Task<ActionResult<GetInvoiceDto>> GetById(int id)
+        {
+            var invoice = await _invoiceService.GetInvoiceByIdAsync(id);
+
+            if (invoice == null)
+                return NotFound(new { message = $"Invoice with ID {id} not found" });
+
+            return Ok(invoice);
+        }
+
+
+        // PUT: api/Invoices/5
+        [HttpPut("{id}")]
+        public async Task<ActionResult<GetInvoiceDto>> Update(int id, [FromBody] UpdateInvoiceDto updateInvoiceDto)
+        {
+            if (!ModelState.IsValid)
+                return BadRequest(ModelState);
+
+            var updatedInvoice = await _invoiceService.UpdateInvoiceAsync(id, updateInvoiceDto);
+
+            if (updatedInvoice == null)
+                return NotFound(new { message = $"Invoice with ID {id} not found" });
+
+            return Ok(updatedInvoice);
+        }
+
+        // DELETE: api/Invoices/5
+        [HttpDelete("{id}")]
+        public async Task<ActionResult> Delete(int id)
+        {
+            var result = await _invoiceService.DeleteInvoiceAsync(id);
+
+            if (!result)
+                return NotFound(new { message = $"Invoice with ID {id} not found" });
+
+            return NoContent();
         }
     }
 }

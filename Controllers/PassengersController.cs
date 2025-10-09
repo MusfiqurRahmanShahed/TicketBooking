@@ -1,11 +1,6 @@
-﻿using AutoMapper;
-using Microsoft.AspNetCore.Mvc;
-using Microsoft.EntityFrameworkCore;
-using TicketBookingSystem.DataAccess.Data;
-using TicketBookingSystem.Domain.DataAccess.Interfaces;
+﻿using Microsoft.AspNetCore.Mvc;
 using TicketBookingSystem.DTOs.PassengerDto;
 using TicketBookingSystem.Manager.Interface;
-using TicketBookingSystem.Models;
 
 namespace TicketBookingSystem.Controllers
 {
@@ -14,20 +9,58 @@ namespace TicketBookingSystem.Controllers
     public class PassengersController : ControllerBase
     {
         private readonly IPassengerService _passengerService;
-        private readonly IMapper _mapper;
 
-        public PassengersController(IPassengerService passengerService, IMapper mapper)
+        public PassengersController(IPassengerService passengerService)
         {
             _passengerService = passengerService;
-            _mapper = mapper;
         }
 
+        // GET: api/Passengers
         [HttpGet]
         public async Task<ActionResult<IEnumerable<GetPassengerDto>>> GetAll()
         {
-            var passengerList = await _passengerService.GetAllPassengersDtos();
+            var passengers = await _passengerService.GetAllPassengersDtos();
+            return Ok(passengers);
+        }
 
-            return Ok(_mapper.Map<List<GetPassengerDto>>(passengerList));
+        // GET: api/Passengers/5
+        [HttpGet("{id}")]
+        public async Task<ActionResult<GetPassengerDto>> GetById(int id)
+        {
+            var passenger = await _passengerService.GetPassengerByIdAsync(id);
+
+            if (passenger == null)
+                return NotFound(new { message = $"Passenger with ID {id} not found" });
+
+            return Ok(passenger);
+        }
+
+
+        // PUT: api/Passengers/5
+        [HttpPut("{id}")]
+        public async Task<ActionResult<GetPassengerDto>> Update(int id, [FromBody] UpdatePassengerDto updatePassengerDto)
+        {
+            if (!ModelState.IsValid)
+                return BadRequest(ModelState);
+
+            var updatedPassenger = await _passengerService.UpdatePassengerAsync(id, updatePassengerDto);
+
+            if (updatedPassenger == null)
+                return NotFound(new { message = $"Passenger with ID {id} not found" });
+
+            return Ok(updatedPassenger);
+        }
+
+        // DELETE: api/Passengers/5
+        [HttpDelete("{id}")]
+        public async Task<ActionResult> Delete(int id)
+        {
+            var result = await _passengerService.DeletePassengerAsync(id);
+
+            if (!result)
+                return NotFound(new { message = $"Passenger with ID {id} not found" });
+
+            return NoContent();
         }
     }
 }
