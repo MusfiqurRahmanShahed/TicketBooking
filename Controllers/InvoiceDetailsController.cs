@@ -1,4 +1,5 @@
 ﻿using Microsoft.AspNetCore.Mvc;
+using TicketBookingSystem.ApiResponse;
 using TicketBookingSystem.DTOs.InvoiceDetialsDto;
 using TicketBookingSystem.Manager.Interface;
 
@@ -17,49 +18,52 @@ namespace TicketBookingSystem.Controllers
 
         // GET: api/InvoiceDetails
         [HttpGet]
-        public async Task<ActionResult<IEnumerable<GetInvoiceDetailsDto>>> GetAll()
+        public async Task<ActionResult<ApiResponse<IEnumerable<GetInvoiceDetailsDto>>>> GetAll()
         {
             var invoiceDetails = await _invoiceDetailsService.GetInvoiceDetailsDtosAsync();
-            return Ok(invoiceDetails);
+            return Ok(ApiResponseHelper.Success(invoiceDetails, "Invoice details retrieved successfully"));
         }
 
         // GET: api/InvoiceDetails/5
         [HttpGet("{id}")]
-        public async Task<ActionResult<GetInvoiceDetailsDto>> GetById(int id)
+        public async Task<ActionResult<ApiResponse<GetInvoiceDetailsDto>>> GetById(int id)
         {
             var invoiceDetail = await _invoiceDetailsService.GetInvoiceDetailsByIdAsync(id);
 
             if (invoiceDetail == null)
-                return NotFound(new { message = $"InvoiceDetail with ID {id} not found" });
+                return NotFound(ApiResponseHelper.NotFound<GetInvoiceDetailsDto>($"Invoice detail with ID {id} not found"));
 
-            return Ok(invoiceDetail);
+            return Ok(ApiResponseHelper.Success(invoiceDetail, "Invoice detail retrieved successfully"));
         }
 
         // PUT: api/InvoiceDetails/5
         [HttpPut("{id}")]
-        public async Task<ActionResult<GetInvoiceDetailsDto>> Update(int id, [FromBody] UpdateInvoiceDetailsDto updateInvoiceDetailsDto)
+        public async Task<ActionResult<ApiResponse<GetInvoiceDetailsDto>>> Update(int id, [FromBody] UpdateInvoiceDetailsDto updateInvoiceDetailsDto)
         {
             if (!ModelState.IsValid)
-                return BadRequest(ModelState);
+            {
+                var errors = ModelState.Values.SelectMany(v => v.Errors).Select(e => e.ErrorMessage).ToList();
+                return BadRequest(ApiResponseHelper.Error<GetInvoiceDetailsDto>("Invalid model state", errors));
+            }
 
             var updatedInvoiceDetail = await _invoiceDetailsService.UpdateInvoiceDetailsAsync(id, updateInvoiceDetailsDto);
 
             if (updatedInvoiceDetail == null)
-                return NotFound(new { message = $"InvoiceDetail with ID {id} not found" });
+                return NotFound(ApiResponseHelper.NotFound<GetInvoiceDetailsDto>($"Invoice detail with ID {id} not found"));
 
-            return Ok(updatedInvoiceDetail);
+            return Ok(ApiResponseHelper.Success(updatedInvoiceDetail, "Invoice detail updated successfully"));
         }
 
         // DELETE: api/InvoiceDetails/5
         [HttpDelete("{id}")]
-        public async Task<ActionResult> Delete(int id)
+        public async Task<ActionResult<ApiResponse<string>>> Delete(int id)
         {
             var result = await _invoiceDetailsService.DeleteInvoiceDetailsAsync(id);
 
             if (!result)
-                return NotFound(new { message = $"InvoiceDetail with ID {id} not found" });
+                return NotFound(ApiResponseHelper.NotFound<string>($"Invoice detail with ID {id} not found"));
 
-            return NoContent();
+            return Ok(ApiResponseHelper.Success("Invoice detail deleted successfully", "Invoice detail deleted successfully"));
         }
     }
 }

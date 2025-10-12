@@ -67,14 +67,29 @@ namespace TicketBookingSystem.Domain.Manager.Implementation
             booking.UpdatedDate = DateTime.UtcNow;
 
             await _bookingRepository.AddAsync(booking);
-            return booking.Adapt<GetBookingDto>();
+            //return booking.Adapt<GetBookingDto>();
+            return new ApiResponse<GetBookingDto>
+            {
+                StatusCode = StatusCodes.Status200OK,
+                Success = true,
+                Message = "Booking created successfully!!",
+                Data = booking.Adapt<GetBookingDto>(),
+                Timestamp = DateTime.UtcNow
+            };
         }
 
-        public async Task<ApiResponse<GetBookingDto?>> UpdateBookingAsync(int id, UpdateBookingDto updateBookingDto)
+        public async Task<ApiResponse<GetBookingDto>> UpdateBookingAsync(int id, UpdateBookingDto updateBookingDto)
         {
             var existingBooking = await _bookingRepository.GetByIdAsync(id);
             if (existingBooking == null)
-                return null;
+                return new ApiResponse<GetBookingDto>
+                {
+                    StatusCode = StatusCodes.Status200OK,
+                    Success = true,
+                    Message = "Booking created successfully!!",
+                    Data = null,
+                    Timestamp = DateTime.UtcNow
+                };
 
             existingBooking.Source = updateBookingDto.Source;
             existingBooking.Destination = updateBookingDto.Destination;
@@ -83,7 +98,14 @@ namespace TicketBookingSystem.Domain.Manager.Implementation
             existingBooking.UpdatedDate = DateTime.UtcNow;
 
             await _bookingRepository.UpdateAsync(existingBooking);
-            return existingBooking.Adapt<GetBookingDto>();
+            return new ApiResponse<GetBookingDto>
+            {
+                StatusCode = StatusCodes.Status200OK,
+                Success = true,
+                Message = "Booking created successfully!!",
+                Data = existingBooking.Adapt<GetBookingDto>(),
+                Timestamp = DateTime.UtcNow
+            };
         }
 
         public async Task<bool> DeleteBookingAsync(int id)
