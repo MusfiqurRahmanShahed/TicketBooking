@@ -16,8 +16,6 @@ namespace TicketBookingSystem.DataAccess.Data
         public DbSet<Invoices> invoices => Set<Invoices>();
         public DbSet<InvoiceDetails> invoicesDetails => Set<InvoiceDetails>();
         
-
-
         //protected override void OnConfiguring(DbContextOptionsBuilder optionsBuilder)
         //{
         //    optionsBuilder
